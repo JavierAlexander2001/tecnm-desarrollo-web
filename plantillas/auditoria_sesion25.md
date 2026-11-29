@@ -11,7 +11,7 @@
 ## 1. Fase 1: El Artesano (Dificultad Manual)
 *Reto:* Consulta SQL con INNER JOIN manual  
 *Describe qué dificultad encontraste al procesar la petición HTTP o validar campos a mano:*
-> 
+> La dificultad fue relacionar los autores con sus libros y mostrar la información correctamente. También tenía que evitar realizar consultas innecesarias a la base de datos al obtener los libros de cada autor.
 
 ---
 
@@ -20,14 +20,24 @@
 ### 2.1 Matriz de Especificación Formal (Contrato OpenAPI / DTO)
 | Elemento C-R-E-O | Definición Técnica |
 | :--- | :--- |
-| **Contexto (C)** | FastAPI 0.110+ (Python 3.10+) o PHP 8.2 con servidor embebido |
-| **Rol (R)** | Arquitecto de software senior especialista en APIs RESTful y Seguridad Web |
-| **Especificación (E)** | Consultas ORM con selectinload / joinedload |
-| **Output (O)** | Solo código modular, esquemas Pydantic/DTO y códigos HTTP semánticos |
+| **Contexto (C)** | 	Estoy trabajando con Python, FastAPI, SQLAlchemy y SQLite en Google Colab. |
+| **Rol (R)** | 	Quiero que actúes como un desarrollador experto en FastAPI y SQLAlchemy. |
+| **Especificación (E)** | Necesito realizar consultas para mostrar autores con sus libros, consultar un autor específico y listar los libros. Debo utilizar selectinload para evitar el problema N+1. |
+| **Output (O)** | Quiero el código completo de app.py, sencillo, ordenado y funcional, que cumpla con las pruebas originales del profesor. |
 
 ### 2.2 Prompt Estructurado
 ```text
-[Pega aquí el prompt formal que redactaste para la IA]
+Contexto:
+Estoy trabajando con Python, FastAPI, SQLAlchemy y SQLite en Google Colab.
+
+Rol:
+Quiero que actúes como un desarrollador web experto en FastAPI y SQLAlchemy.
+
+Especificación:
+Necesito crear consultas para mostrar autores con sus libros, consultar un autor específico y listar todos los libros. Debo utilizar selectinload para evitar consultas innecesarias y cumplir las pruebas del profesor.
+
+Output:
+Quiero recibir el código completo de app.py, sencillo, ordenado y funcional, sin modificar los verificadores originales del profesor.
 ```
 
 ---
@@ -249,7 +259,7 @@ RESULTADO: 1/1 comprobaciones correctas. ¡Resultado logrado!
 
 ### Reporte Crítico
 *¿Qué código de estado HTTP o falla de seguridad omitió la IA y cómo lo corregiste?*
-> 
+> La IA no tomó en cuenta que el verificador ejecutaba la aplicación sin iniciar el evento startup, por lo que las tablas de la base de datos no se creaban y aparecía el error HTTP 500. Lo corregí inicializando la base de datos directamente al importar app.py. Después del cambio, las tres pruebas HTTP se completaron correctamente.
 
 ---
 **Firma digital:** [Javier Alexander2001]
