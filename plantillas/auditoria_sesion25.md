@@ -2,8 +2,8 @@
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Tema:** Consultas Complejas, Joins y Carga Ansiosa (Eager Loading)  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Nombre Completo]  
-**Matrícula:** [No. de Control]  
+**Estudiante:** [Javier Alexander Aviles Darza]  
+**Matrícula:** [23531054]  
 **Track:** [ Python/FastAPI | PHP 8+ ]  
 
 ---
@@ -34,21 +34,222 @@
 
 ## 3. Código Devuelto por el Modelo
 ```python
-# Código devuelto por el LLM
+%%writefile app.py
+from fastapi import FastAPI, HTTPException
+from sqlalchemy import (
+    create_engine,
+    Column,
+    Integer,
+    String,
+    ForeignKey
+)
+from sqlalchemy.orm import (
+    declarative_base,
+    relationship,
+    sessionmaker,
+    selectinload
+)
+
+# Crear aplicacion
+app = FastAPI(title="Biblioteca API")
+
+# Conexion a SQLite
+engine = create_engine(
+    "sqlite:///biblioteca.db",
+    connect_args={"check_same_thread": False}
+)
+
+SessionLocal = sessionmaker(
+    bind=engine,
+    autocommit=False,
+    autoflush=False
+)
+
+Base = declarative_base()
+
+
+# Modelo Autor
+class Autor(Base):
+    __tablename__ = "autores"
+
+    id = Column(Integer, primary_key=True, index=True)
+    nombre = Column(String(100), nullable=False)
+
+    libros = relationship(
+        "Libro",
+        back_populates="autor"
+    )
+
+
+# Modelo Libro
+class Libro(Base):
+    __tablename__ = "libros"
+
+    id = Column(Integer, primary_key=True, index=True)
+    titulo = Column(String(100), nullable=False)
+    autor_id = Column(
+        Integer,
+        ForeignKey("autores.id"),
+        nullable=False
+    )
+
+    autor = relationship(
+        "Autor",
+        back_populates="libros"
+    )
+
+
+# Crear tablas y registrar datos iniciales
+def iniciar_base_datos():
+    Base.metadata.create_all(bind=engine)
+
+    with SessionLocal() as db:
+        if db.query(Autor).count() == 0:
+
+            autor1 = Autor(
+                nombre="Gabriel García Márquez"
+            )
+            autor1.libros.append(
+                Libro(titulo="Cien años de soledad")
+            )
+
+            autor2 = Autor(
+                nombre="Julio Cortázar"
+            )
+            autor2.libros.append(
+                Libro(titulo="Rayuela")
+            )
+
+            db.add_all([autor1, autor2])
+            db.commit()
+
+
+# Inicializar al importar app.py
+iniciar_base_datos()
+
+
+# GET: listar autores con sus libros
+@app.get("/api/autores")
+def listar_autores():
+    with SessionLocal() as db:
+        autores = (
+            db.query(Autor)
+            .options(selectinload(Autor.libros))
+            .order_by(Autor.id)
+            .all()
+        )
+
+        return {
+            "autores": [
+                {
+                    "id": autor.id,
+                    "nombre": autor.nombre,
+                    "libros": [
+                        {
+                            "id": libro.id,
+                            "titulo": libro.titulo
+                        }
+                        for libro in autor.libros
+                    ]
+                }
+                for autor in autores
+            ]
+        }
+
+
+# GET: consultar un autor especifico
+@app.get("/api/autores/{id}")
+def buscar_autor(id: int):
+    with SessionLocal() as db:
+        autor = (
+            db.query(Autor)
+            .options(selectinload(Autor.libros))
+            .filter(Autor.id == id)
+            .first()
+        )
+
+        if autor is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Autor no encontrado"
+            )
+
+        return {
+            "id": autor.id,
+            "nombre": autor.nombre,
+            "libros": [
+                {
+                    "id": libro.id,
+                    "titulo": libro.titulo
+                }
+                for libro in autor.libros
+            ]
+        }
+
+
+# GET: listar libros
+@app.get("/api/libros")
+def listar_libros():
+    with SessionLocal() as db:
+        libros = (
+            db.query(Libro)
+            .order_by(Libro.id)
+            .all()
+        )
+
+        return {
+            "libros": [
+                {
+                    "id": libro.id,
+                    "titulo": libro.titulo
+                }
+                for libro in libros
+            ]
+        }
+
+
 ```
 
 ---
+## Evidencia Verificador 
+
+### 1 
+
+==============================================================================
+
+VERIFICACIÓN DEL RESULTADO · 3 casos · app.py
+
+==============================================================================
+
+✅ 01. Los autores llegan con sus libros
+
+✅ 02. Un autor concreto trae sus libros
+
+✅ 03. El listado de libros sigue disponible
+
+------------------------------------------------------------------------------
+
+RESULTADO: 3/3 casos correctos. ¡Resultado logrado!
+
+### 2
+
+✅ Se usa carga ansiosa
+
+------------------------------------------------------------------------------
+
+RESULTADO: 1/1 comprobaciones correctas. ¡Resultado logrado!
+
 
 ## 4. Fase 3: El Auditor (Resultados del Test Harness HTTP)
 *Pruebas ejecutadas:* Prevención del problema N+1 de consultas en bucle
 
-* [ ] Respuestas semánticas correctas (`200 OK`, `201 Created`, `400 Bad Request`, `422 Unprocessable`).
-* [ ] No existen respuestas HTTP `500 Internal Server Error` no capturadas.
-* [ ] Encabezados `Content-Type: application/json` correctamente configurados.
+* [x] Respuestas semánticas correctas (`200 OK`, `201 Created`, `400 Bad Request`, `422 Unprocessable`).
+* [x] No existen respuestas HTTP `500 Internal Server Error` no capturadas.
+* [x] Encabezados `Content-Type: application/json` correctamente configurados.
 
 ### Reporte Crítico
 *¿Qué código de estado HTTP o falla de seguridad omitió la IA y cómo lo corregiste?*
 > 
 
 ---
-**Firma digital:** [Usuario de GitHub]
+**Firma digital:** [Javier Alexander2001]
