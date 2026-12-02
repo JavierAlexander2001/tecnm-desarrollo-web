@@ -63,9 +63,7 @@
 
 | Hito | Consulta | Qué acepté | Qué corregí |
 | :--- | :--- | :--- | :--- |
-| 1 | [
-
-Apoyo para desarrollar y comprobar la API REST.] | [Orientación sobre FastAPI, validaciones y pruebas con Pytest.] | [Adapté los ejemplos al dominio Tablero → Tarea y corregí las rutas de los archivos de pruebas.] |
+| 1 | [ ] | [ ] | [ ] |
 | 2 | [ ] | [ ] | [ ] |
 | 3 | [ ] | [ ] | [ ] |
 | 4 | [ ] | [ ] | [ ] |
