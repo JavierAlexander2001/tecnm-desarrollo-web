@@ -136,6 +136,29 @@ def obtener_libro(id: int):
         "titulo": libro[1]
     }
 ```
+## Evidencia Verificador
+
+## 1 
+
+==============================================================================
+
+VERIFICACIÓN DEL RESULTADO · 3 casos · app.py
+
+==============================================================================
+
+✅ 01. Una búsqueda normal encuentra un libro
+
+✅ 02. El payload de inyección no devuelve toda la tabla
+
+✅ 03. El acceso por id sigue funcionando
+
+------------------------------------------------------------------------------
+
+RESULTADO: 3/3 casos correctos. ¡Resultado logrado!
+
+
+## 2
+
 
 ---
 
