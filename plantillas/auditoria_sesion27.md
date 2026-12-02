@@ -11,7 +11,7 @@
 ## 1. Fase 1: El Artesano (Dificultad Manual)
 *Reto:* Demostración de vulnerabilidad SQLi en consulta cruda  
 *Describe qué dificultad encontraste al procesar la petición HTTP o validar campos a mano:*
-> 
+> La dificultad que encontré fue entender cómo una consulta SQL podía ser vulnerable cuando se utilizaban directamente los datos ingresados por el usuario. También tuve que comprender cómo un apóstrofo podía modificar la consulta y provocar que se mostraran registros que no correspondían a la búsqueda. Para evitarlo, fue necesario utilizar consultas parametrizadas.
 
 ---
 
@@ -20,14 +20,33 @@
 ### 2.1 Matriz de Especificación Formal (Contrato OpenAPI / DTO)
 | Elemento C-R-E-O | Definición Técnica |
 | :--- | :--- |
-| **Contexto (C)** | FastAPI 0.110+ (Python 3.10+) o PHP 8.2 con servidor embebido |
-| **Rol (R)** | Arquitecto de software senior especialista en APIs RESTful y Seguridad Web |
-| **Especificación (E)** | Consultas parametrizadas obligatorias y ORM seguro |
-| **Output (O)** | Solo código modular, esquemas Pydantic/DTO y códigos HTTP semánticos |
+| **Contexto (C)** | Python, FastAPI y SQLite ejecutados en Google Colab. |
+| **Rol (R)** | Desarrollador especializado en Python, FastAPI y seguridad de bases de datos. |
+| **Especificación (E)** | Crear una API para buscar libros por título utilizando consultas parametrizadas. Registrar Cien años de soledad (ID 1) y Rayuela (ID 2). Evitar ataques SQL Injection y mantener funcionando la consulta por ID. |
+| **Output (O)** | Código completo de app.py, con consultas SQL seguras y funcionamiento comprobado mediante el verificador del curso. |
 
 ### 2.2 Prompt Estructurado
 ```text
-[Pega aquí el prompt formal que redactaste para la IA]
+Actúa como un desarrollador especializado en Python,
+FastAPI, SQLite y seguridad web.
+
+Necesito crear una API que permita buscar libros por
+título mediante GET /api/libros/buscar?titulo=...
+
+La base de datos debe registrar dos libros:
+- ID 1: Cien años de soledad.
+- ID 2: Rayuela.
+
+Utiliza consultas SQL parametrizadas para prevenir
+ataques de SQL Injection. El payload
+' OR '1'='1 debe tratarse como texto y devolver
+una lista vacía, sin mostrar todos los registros.
+
+También debe seguir funcionando la ruta
+GET /api/libros/{id}.
+
+Entrega el código completo de app.py, listo para
+ejecutarse en Google Colab.
 ```
 
 ---
@@ -42,9 +61,9 @@
 ## 4. Fase 3: El Auditor (Resultados del Test Harness HTTP)
 *Pruebas ejecutadas:* Auditoría con payloads de inyección SQL destructivos
 
-* [ ] Respuestas semánticas correctas (`200 OK`, `201 Created`, `400 Bad Request`, `422 Unprocessable`).
-* [ ] No existen respuestas HTTP `500 Internal Server Error` no capturadas.
-* [ ] Encabezados `Content-Type: application/json` correctamente configurados.
+* [x] Respuestas semánticas correctas (`200 OK`, `201 Created`, `400 Bad Request`, `422 Unprocessable`).
+* [x] No existen respuestas HTTP `500 Internal Server Error` no capturadas.
+* [x] Encabezados `Content-Type: application/json` correctamente configurados.
 
 ### Reporte Crítico
 *¿Qué código de estado HTTP o falla de seguridad omitió la IA y cómo lo corregiste?*
