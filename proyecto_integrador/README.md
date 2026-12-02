@@ -1,9 +1,9 @@
-# Proyecto Integrador · [Nombre del proyecto]
+# Proyecto Integrador · [Sistema de gestión de tableros y tareas]
 
 **Curso:** Desarrollo de Aplicaciones Web (DAB-2201)  
-**Equipo:** [Nombre 1] y [Nombre 2]  
+**Equipo:** [Javier Alexander Aviles Darza] y [Leizi Asrtril Poot Cabrera]  
 **Dominio elegido:** [Tablero → Tarea | Espacio → Reserva | Categoría → Gasto]  
-**Repositorio:** [enlace al repositorio]  
+**Repositorio:** [https://github.com/JavierAlexander2001/tecnm-desarrollo-web.git]  
 **Docente:** MCC. Iván Márquez Larios (`ijmarquezl`)
 
 > Guía oficial del proyecto: [`GUIA.md`](GUIA.md)
@@ -12,23 +12,24 @@
 
 ## 1. ¿Qué resuelve?
 
-[Explica en 3–5 líneas qué problema resuelve el producto y para quién. Sin tecnicismos innecesarios.]
+[El proyecto consiste en desarrollar un sistema para organizar tableros y administrar tareas dentro de ellos. Está dirigido a usuarios que necesitan organizar sus actividades y consultar su progreso.
+La aplicación permitirá crear tableros, agregar tareas, consultar sus registros y eliminarlas. Se desarrollará progresivamente mediante cuatro hitos.]
 
 ## 2. Alcance
 
-- Entidad principal: [nombre]
-- Entidad secundaria: [nombre]
+- Entidad principal: [Tablero]
+- Entidad secundaria: [Tarea]
 - Usuario: registro, login y rol `user`/`admin`
 - Interfaz: una SPA con login, lista, formulario y eliminar
-- Fuera de alcance: [lo que decidieron no hacer]
+- Fuera de alcance: [ autenticación real, roles, base de datos y frontend]
 
 ## 3. Stack
 
-- Backend: [FastAPI / PHP 8]
-- Base de datos: [SQLite / PostgreSQL]
-- ORM / migraciones: [SQLAlchemy + Alembic / otro]
+- Backend: [Python y FastAPI.]
+- Base de datos: [Pydantic.]
+- ORM / migraciones: [SQLAlchemy y Alembic, previstos para el Hito 3.]
 - Frontend: HTML, CSS y JavaScript vanilla
-- Pruebas: [pytest + httpx / Postman + Newman]
+- Pruebas: [Pytest y HTTPX.]
 
 ## 4. Cómo ejecutarlo
 
@@ -36,10 +37,8 @@
 
 Copia `.env.example` a `.env` y completa:
 
-```bash
-DATABASE_URL=sqlite:///proyecto.db
-SECRET_KEY=cambia-esta-clave
-ENTORNO=dev
+```Instalar las dependencias:
+pip install fastapi uvicorn httpx "pydantic>=2,<3" pytest
 ```
 
 ### Instalación
