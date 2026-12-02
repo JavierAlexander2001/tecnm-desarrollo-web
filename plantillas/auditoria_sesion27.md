@@ -53,7 +53,88 @@ ejecutarse en Google Colab.
 
 ## 3. Código Devuelto por el Modelo
 ```python
-# Código devuelto por el LLM
+%%writefile app.py
+
+import sqlite3
+from fastapi import FastAPI
+
+app = FastAPI(title="Biblioteca API Segura")
+
+# Crear y preparar la base de datos
+def conectar():
+    return sqlite3.connect("biblioteca.db")
+
+def crear_tabla():
+    conexion = conectar()
+    cursor = conexion.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS libros (
+            id INTEGER PRIMARY KEY,
+            titulo TEXT NOT NULL
+        )
+    """)
+
+    # Datos de prueba
+    cursor.execute(
+        "INSERT OR IGNORE INTO libros (id, titulo) VALUES (?, ?)",
+        (1, "Cien años de soledad")
+    )
+
+    cursor.execute(
+        "INSERT OR IGNORE INTO libros (id, titulo) VALUES (?, ?)",
+        (2, "Rayuela")
+    )
+
+    conexion.commit()
+    conexion.close()
+
+crear_tabla()
+
+
+
+@app.get("/api/libros/buscar")
+def buscar_libros(titulo: str):
+    conexion = conectar()
+    cursor = conexion.cursor()
+
+
+    cursor.execute(
+        "SELECT id, titulo FROM libros WHERE titulo LIKE ?",
+        (f"%{titulo}%",)
+    )
+
+    resultados = cursor.fetchall()
+    conexion.close()
+
+    libros = [
+        {"id": libro[0], "titulo": libro[1]}
+        for libro in resultados
+    ]
+
+    return {"libros": libros}
+
+
+@app.get("/api/libros/{id}")
+def obtener_libro(id: int):
+    conexion = conectar()
+    cursor = conexion.cursor()
+
+    cursor.execute(
+        "SELECT id, titulo FROM libros WHERE id = ?",
+        (id,)
+    )
+
+    libro = cursor.fetchone()
+    conexion.close()
+
+    if libro is None:
+        return {"mensaje": "Libro no encontrado"}
+
+    return {
+        "id": libro[0],
+        "titulo": libro[1]
+    }
 ```
 
 ---
