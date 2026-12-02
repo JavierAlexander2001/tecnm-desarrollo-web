@@ -159,6 +159,12 @@ RESULTADO: 3/3 casos correctos. ¡Resultado logrado!
 
 ## 2
 
+✅ La consulta usa parámetros
+
+------------------------------------------------------------------------------
+
+RESULTADO: 1/1 comprobaciones correctas. ¡Resultado logrado!
+
 
 ---
 
@@ -171,7 +177,7 @@ RESULTADO: 3/3 casos correctos. ¡Resultado logrado!
 
 ### Reporte Crítico
 *¿Qué código de estado HTTP o falla de seguridad omitió la IA y cómo lo corregiste?*
-> 
+> La principal situación que debía prevenir era que una consulta mal construida permitiera ejecutar instrucciones SQL mediante los datos ingresados por el usuario. La solución fue utilizar consultas parametrizadas con el marcador ?, evitando concatenar directamente el texto recibido. El verificador confirmó que el payload de inyección no devolvía todos los registros y que las rutas seguían funcionando correctamente.
 
 ---
-**Firma digital:** [Usuario de GitHub]
+**Firma digital:** [Javier Alexander2001]
