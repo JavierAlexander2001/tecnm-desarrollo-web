@@ -12,11 +12,11 @@
 **Fecha:** [DD/MM/AAAA]  
 **Tag:** `v0.1-hito1`
 
-- **Qué construí:** [resumen de 3 líneas]
-- **Decisión de diseño:** [por ejemplo, separar DTO de entrada y salida]
-- **Alternativa descartada:** [qué otra opción consideré y por qué no]
-- **Trade-off aceptado:** [qué sacrifiqué]
-- **Qué falta para el Hito 2:** [lista breve]
+- **Qué construí:** [ Desarrollé una API REST con FastAPI para administrar tableros y tareas. Implementé la creación, consulta y eliminación de tareas, además de la consulta y creación de tableros. También agregué validaciones y documentación OpenAPI.]
+- **Decisión de diseño:** [Utilicé modelos de Pydantic para validar los datos de entrada y almacenamiento en memoria mediante diccionarios. Cada tarea está relacionada con un tablero mediante su identificador.]
+- **Alternativa descartada:** [ No utilicé una base de datos desde el inicio, porque el objetivo del primer hito es trabajar con una API simulada y almacenamiento en memoria.]
+- **Trade-off aceptado:** [Los datos se pierden cuando se reinicia la aplicación, pero el almacenamiento en memoria permite desarrollar y probar los endpoints sin configurar una base de datos.]
+- **Qué falta para el Hito 2:** [Organizar el código en capas, implementar autenticación con JWT, manejar roles de usuario y proteger las rutas de la API.]
 
 ---
 
