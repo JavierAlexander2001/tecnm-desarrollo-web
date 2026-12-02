@@ -106,23 +106,3 @@ def test_08_verbo_no_permitido():
     respuesta = client.patch("/api/tareas/1")
 
     assert respuesta.status_code == 405
-
-
-
-
-==============================================================================
-VERIFICACIÓN DEL RESULTADO · 11 casos · main.py
-==============================================================================
-✅ 01. Verificar estado de la API
-✅ 02. Crear tablero válido
-✅ 03. Rechazar tablero con datos inválidos
-✅ 04. Listar tableros
-✅ 05. Crear tarea válida
-✅ 06. Rechazar tarea con tablero inexistente
-✅ 07. Listar tareas del tablero
-✅ 08. Eliminar tarea
-✅ 09. Consultar tarea eliminada
-✅ 10. Método HTTP no permitido
-✅ 11. Contrato OpenAPI disponible
-------------------------------------------------------------------------------
-RESULTADO: 11/11 casos correctos. ¡Resultado logrado!
