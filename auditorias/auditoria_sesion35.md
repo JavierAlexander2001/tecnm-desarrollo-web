@@ -89,7 +89,7 @@ Si otro equipo utilizara este código, organizaría mejor las funciones para fac
 ## 6. Evidencia
 
 - **Commit:** [https://github.com/JavierAlexander2001/tecnm-desarrollo-web/blob/main/auditorias/sesion35_laboratorio.ipynb]
-- **Cuaderno ejecutado:** [enlace al cuaderno en tu fork]
+- **Cuaderno ejecutado:** [https://github.com/JavierAlexander2001/tecnm-desarrollo-web/blob/main/auditorias/auditoria_sesion35.md]
 - **Presentación:** https://ijmarquezl.github.io/tecnm-desarrollo-web/presentaciones/sesion35.html
 
 ---
