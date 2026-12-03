@@ -1,136 +1,142 @@
-# Proyecto Integrador · [Sistema de gestión de tableros y tareas]
 
-**Curso:** Desarrollo de Aplicaciones Web (DAB-2201)  
-**Equipo:** [Javier Alexander Aviles Darza] y [Leizi Asrtril Poot Cabrera]  
-**Dominio elegido:** [Tablero → Tarea | Espacio → Reserva | Categoría → Gasto]  
-**Repositorio:** [https://github.com/JavierAlexander2001/tecnm-desarrollo-web.git]  
-**Docente:** MCC. Iván Márquez Larios (`ijmarquezl`)
+# Proyecto Integrador: Sistema de Gestión de Tableros y Tareas
 
-> Guía oficial del proyecto: [`GUIA.md`](GUIA.md)
+**Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
+**Equipo:** Javier Alexander Aviles Darza y Leizi Asrtril Poot Cabrera  
+**Dominio:** Tablero → Tarea  
+**Docente:** MCC. Iván Márquez Larios (`ijmarquezl`)  
+**Repositorio:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web
 
----
+## 1. Descripción del proyecto
 
-## 1. ¿Qué resuelve?
+El proyecto consiste en desarrollar un sistema para organizar tableros y administrar tareas dentro de ellos. Permite crear tableros, agregar tareas, consultar su información y eliminar tareas.
 
-[El proyecto consiste en desarrollar un sistema para organizar tableros y administrar tareas dentro de ellos. Está dirigido a usuarios que necesitan organizar sus actividades y consultar su progreso.
-La aplicación permitirá crear tableros, agregar tareas, consultar sus registros y eliminarlas. Se desarrollará progresivamente mediante cuatro hitos.]
+El sistema se desarrollará en cuatro hitos, agregando nuevas funciones progresivamente.
 
-## 2. Alcance
+## 2. Alcance del Hito 1
 
-- Entidad principal: [Tablero]
-- Entidad secundaria: [Tarea]
-- Usuario: registro, login y rol `user`/`admin`
-- Interfaz: una SPA con login, lista, formulario y eliminar
-- Fuera de alcance: [ autenticación real, roles, base de datos y frontend]
+En este primer hito se desarrolló una API REST que permite:
 
-## 3. Stack
+- Crear y consultar tableros.
+- Crear tareas dentro de un tablero.
+- Consultar tareas individuales.
+- Listar las tareas de un tablero.
+- Eliminar tareas.
+- Validar los datos recibidos.
+- Mostrar errores con respuestas uniformes.
 
-- Backend: [Python y FastAPI.]
-- Base de datos: [Pydantic.]
-- ORM / migraciones: [SQLAlchemy y Alembic, previstos para el Hito 3.]
-- Frontend: HTML, CSS y JavaScript vanilla
-- Pruebas: [Pytest y HTTPX.]
+La API utiliza un usuario fijo con `usuario_id = 1`.
 
-## 4. Cómo ejecutarlo
+Todavía no incluye autenticación real, roles, base de datos ni frontend funcional.
 
-### Variables de entorno
+## 3. Tecnologías utilizadas
 
-Copia `.env.example` a `.env` y completa:
+- Python 3
+- FastAPI
+- Pydantic v2
+- Uvicorn
+- Pytest
+- HTTPX
 
-```Instalar las dependencias:
-pip install fastapi uvicorn httpx "pydantic>=2,<3" pytest
+El almacenamiento de información se realiza en memoria mediante diccionarios.
+
+## 4. Estructura del proyecto
+
+```text
+proyecto_integrador/
+├── src/
+│   ├── __init__.py
+│   └── main.py
+├── tests/
+│   └── test_hito1.py
+├── docs/
+│   ├── decisiones.md
+│   └── hito-1.md
+├── frontend/
+├── migrations/
+├── GUIA.md
+└── README.md
 ```
 
-### Instalación
+## 5. Instalación y ejecución
+
+### Instalar dependencias
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate       # En Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+pip install fastapi uvicorn "pydantic>=2,<3" pytest httpx
 ```
 
-### Base de datos
+### Iniciar el servidor
 
-```bash
-alembic upgrade head
-```
-
-### Servidor
+Desde la carpeta `proyecto_integrador`, ejecutar:
 
 ```bash
 uvicorn src.main:app --reload --port 8000
 ```
 
-Abre `http://127.0.0.1:8000/docs`.
+### Consultar la documentación
 
-### Pruebas
+Abrir en el navegador:
+
+- http://127.0.0.1:8000/docs
+- http://127.0.0.1:8000/openapi.json
+- http://127.0.0.1:8000/health
+
+## 6. Endpoints del Hito 1
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `/health` | Comprueba el estado de la API |
+| GET | `/api/tableros` | Lista los tableros |
+| POST | `/api/tableros` | Crea un tablero |
+| GET | `/api/tableros/{tablero_id}/tareas` | Lista las tareas de un tablero |
+| POST | `/api/tableros/{tablero_id}/tareas` | Crea una tarea |
+| GET | `/api/tareas/{tarea_id}` | Consulta una tarea |
+| DELETE | `/api/tareas/{tarea_id}` | Elimina una tarea |
+
+### Códigos de respuesta
+
+- `200`: operación realizada correctamente.
+- `201`: registro creado.
+- `204`: tarea eliminada.
+- `404`: recurso no encontrado.
+- `405`: método no permitido.
+- `422`: datos inválidos.
+
+## 7. Ejecutar las pruebas
+
+Desde la carpeta `proyecto_integrador`, ejecutar:
 
 ```bash
-pytest -q
+PYTHONPATH=. pytest -v tests/test_hito1.py
 ```
 
-## 5. Endpoints
+Las pruebas comprueban la creación, consulta, validación y eliminación de tableros y tareas.
 
-| Método | Ruta | Qué hace | Auth |
-| :--- | :--- | :--- | :---: |
-| POST | `/api/registro` | Crea un usuario | No |
-| POST | `/api/token` | Login y JWT | No |
-| GET | `/api/[padres]` | Lista los míos; admin ve todos | Sí |
-| POST | `/api/[padres]` | Crea un registro principal | Sí |
-| GET | `/api/[padres]/{id}/[hijos]` | Lista los hijos del padre | Sí |
-| POST | `/api/[padres]/{id}/[hijos]` | Crea un hijo | Sí |
-| GET | `/api/[hijos]/{id}` | Consulta un hijo | Sí |
-| DELETE | `/api/[hijos]/{id}` | Elimina (dueño o admin) | Sí |
-| GET | `/health` | Estado del servicio | No |
+**Resultado obtenido durante el desarrollo:** 8 pruebas aprobadas.
 
-> En el Hito 1 se usa un usuario fijo; desde el Hito 2, la columna **Auth** indica token real.
+## 8. Hitos del proyecto
 
-Completa la tabla con tus rutas reales y el ejemplo de solicitud/respuesta.
+| Hito | Descripción | Etiqueta |
+|---|---|---|
+| 1 | Contrato y API en memoria | `v0.1-hito1` |
+| 2 | Capas y seguridad | `v0.2-hito2` |
+| 3 | Persistencia y OWASP | `v0.3-hito3` |
+| 4 | Producto final | `v1.0-final` |
 
-## 6. Demo
+## 9. Documentación
 
-- **URL local:** `http://127.0.0.1:8000`
-- **URL pública (opcional):** [enlace]
-- **Video de respaldo (opcional):** [enlace]
-- **Guion de 5 minutos:** salud → login → crear → listar → eliminar → error controlado → cierre.
+- `docs/decisiones.md`: decisiones de diseño del proyecto.
+- `docs/hito-1.md`: requisitos y resultados del primer hito.
+- `GUIA.md`: guía general del proyecto.
 
-## 7. Hitos y etiquetas
+## 10. Trabajo en equipo
 
-| Hito | Fecha | Tag | Estado |
-| :--- | :--- | :--- | :--- |
-| 1. Contrato y mock | Sesión 10 | `v0.1-hito1` | [ ] |
-| 2. Capas y seguridad | Sesión 20 | `v0.2-hito2` | [ ] |
-| 3. Persistencia y OWASP | Sesión 30 | `v0.3-hito3` | [ ] |
-| 4. Producto | Sesión 40 | `v1.0-final` | [ ] |
+El proyecto es desarrollado por:
 
-## 8. Decisiones y evidencias
+- Javier Alexander Aviles Darza.
+- Leizi Asrtril Poot Cabrera.
 
-- Decisiones por hito: [`docs/decisiones.md`](docs/decisiones.md) (plantilla)
-- Propuesta: [`docs/00-propuesta.md`](docs/00-propuesta.md)
-- Checkpoints: usa [`docs/checkpoint.md`](docs/checkpoint.md) y guarda cada uno como `docs/checkpoint-0X.md`.
-- Evidencias: [`docs/evidencias/`](docs/evidencias/)
+## 11. Uso de inteligencia artificial
 
-## 9. Equipo
-
-| Integrante | Rol principal | Commits | Contacto |
-| :--- | :--- | :---: | :--- |
-| [Nombre 1] | Backend y datos | [ ] | [ ] |
-| [Nombre 2] | Frontend y calidad | [ ] | [ ] |
-
-Acuerdo de equipo: [`docs/equipo.md`](docs/equipo.md).
-
-## 10. IA y autoría
-
-- [ ] El código fue comprendido y probado por ambos.
-- [ ] Las consultas a IA están documentadas en `docs/decisiones.md`.
-- [ ] No se copió código de otro equipo ni del docente sin citar.
-- [ ] No hay secretos ni datos personales en el repositorio.
-
-## 11. Checklist de entrega
-
-- [ ] `pytest` en verde.
-- [ ] `/docs` y `/health` responden.
-- [ ] README actualizado.
-- [ ] Tag del hito creado y empujado.
-- [ ] `docs/decisiones.md` con la página del hito.
-- [ ] Demo de 5 minutos ensayada.
+Se utilizó inteligencia artificial como apoyo para desarrollar, revisar y corregir partes del código. Las decisiones y modificaciones deben ser comprendidas por los integrantes del equipo y documentadas durante el proyecto.
