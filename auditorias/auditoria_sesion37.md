@@ -101,7 +101,7 @@ desde Google Colab mediante Newman.
 ## 6. Evidencia
 
 - **Commit:** [Pegar aquí el enlace al commit]
-- **Cuaderno ejecutado:** [Pegar aquí el enlace al cuaderno en mi fork]
+- **Cuaderno ejecutado:** [https://github.com/JavierAlexander2001/tecnm-desarrollo-web/blob/main/auditorias/auditoria_sesion37.md]
 - **Presentación:** https://ijmarquezl.github.io/tecnm-desarrollo-web/presentaciones/sesion37.html
 
 ---
