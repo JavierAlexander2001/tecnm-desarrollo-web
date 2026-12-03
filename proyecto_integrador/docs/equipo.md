@@ -3,14 +3,14 @@
 **Proyecto:** Organizador de tareas (nombre de trabajo)
 **Curso:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Dominio de trabajo:** Tablero → Tarea (pendiente de confirmación del equipo)
-**Repositorio:** [enlace]  
-**Fecha:** [DD/MM/AAAA]
+**Repositorio:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web/tree/main/proyecto_integrador
+**Fecha del acuerdo:** [completar por el equipo]
 
 > Este acuerdo se firma antes del Hito 1 y se conserva en `docs/equipo.md`.
 
 ---
 
-## 1. Integrantes y roles
+## 1. Integrantes y roles sugeridos (confirmar)
 
 | Integrante | Rol principal | Rol secundario | Correo / Teams |
 | :--- | :--- | :--- | :--- |
@@ -67,7 +67,7 @@ Cada persona debe tener al menos **un commit significativo por hito**, aunque el
 
 Se completa en el Hito 2 y en el Hito 4. Escala de 1 a 5:
 
-| Criterio | [Nombre 1] | [Nombre 2] |
+| Criterio | Javier Alexander Aviles Darza | Leszi Astril Cabrera Tuz |
 | :--- | :---: | :---: |
 | Cumplió sus tareas a tiempo | [ ] | [ ] |
 | Comunicación y disponibilidad | [ ] | [ ] |

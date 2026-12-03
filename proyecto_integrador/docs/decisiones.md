@@ -27,6 +27,13 @@
 - **Trade-off:** SQLite facilita ejecución local; PostgreSQL/despliegue se dejan para el Hito 4.
 - **Siguiente:** SPA, Docker, pruebas E2E y demo.
 
+### Verificación local
+
+- Ejecutado el 3 de diciembre de 2026: `python -m pytest -q` — 30 pruebas aprobadas (8 de contrato, 10 de autenticación/autorización y 12 de persistencia/seguridad).
+- Migración comprobada con `alembic upgrade head` y `alembic downgrade base` usando una base temporal; ambos comandos terminaron correctamente.
+- Se observó una advertencia de compatibilidad de `TestClient` con la versión de Starlette instalada; no afecta el resultado de las pruebas.
+- Pendiente del equipo: crear etiquetas de entrega después de revisar/aceptar cada hito, completar checkpoints y guardar evidencia de la demo.
+
 ## Uso de IA
 
 | Hitos | Consulta | Qué se usó | Qué debe verificar el equipo |

@@ -2,7 +2,7 @@
 
 **Curso:** Desarrollo de Aplicaciones Web (DAB-2201) · TecNM Campus Cancún
 **Equipo:** Javier Alexander Aviles Darza y Leszi Astril Cabrera Tuz
-**Dominio:** Tablero → Tarea
+**Dominio de trabajo:** Tablero → Tarea (falta confirmación del equipo)
 **Repositorio:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web/tree/main/proyecto_integrador
 
 API REST para que cada usuario organice sus tableros y tareas. Un administrador puede consultar los tableros de todos; cada usuario normal solo ve y modifica los propios.
@@ -77,4 +77,8 @@ Las suites por hito incluyen 8 casos de contrato, 10 de autenticación/autorizac
 
 ## Equipo y autoría
 
-El segundo nombre está pendiente de confirmación. Ambos integrantes deben comprender, ejecutar y revisar el código. Las consultas asistidas por IA se registran en `docs/decisiones.md`.
+Ambos integrantes deben comprender, ejecutar y revisar el código. Las consultas asistidas por IA se registran en `docs/decisiones.md`.
+
+## Estado de revisión
+
+Verificado localmente el 3 de diciembre de 2026: 30 pruebas aprobadas; la migración Alembic se aplicó y revirtió correctamente. Aún faltan la confirmación del dominio, los datos de contacto y firmas del equipo, checkpoints fechados, evidencias de demo y etiquetas de entrega. Las páginas `docs/hito-*.md` y `docs/rubrica.md` son la guía de evaluación, no registros de que esos hitos ya fueron aceptados por el docente.

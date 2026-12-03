@@ -42,3 +42,7 @@ FastAPI/Pydantic, SQLAlchemy 2, Alembic, SQLite, JWT y Argon2; frontend vanilla 
 | Pérdida de datos | Probar upgrade/downgrade con base temporal |
 
 **Pendiente del equipo:** confirmar dominio, fecha, reparto de roles y firmas. Se usó el primer ejemplo de la guía como base de implementación, no como confirmación de la elección del equipo.
+
+## Estado de implementación (revisión local)
+
+La rama `main` contiene la implementación acumulada hasta persistencia y seguridad del Hito 3. El 3 de diciembre de 2026 se ejecutaron las 30 pruebas automatizadas y la migración se aplicó y revirtió en una base temporal. La API final usa SQLite y JWT; no conserva una versión en memoria independiente del Hito 1. El equipo debe confirmar que esta evolución satisface la forma de entrega que solicita el docente.
