@@ -86,8 +86,9 @@ Revisaría los criterios de aceptación antes de comenzar y comprobaría cada pa
 ## 6. Evidencia
 
 - **Commit:** [Agregar enlace al commit de GitHub]
-- **Cuaderno ejecutado:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web/blob/main/auditorias/sesion36_laboratorio.ipynb
-- **Capturas:** Lista de libros, detalle del libro y vista 404.
+- **Cuaderno ejecutado:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web/blob/main/auditorias/auditoria_sesion36.md
+- **Capturas:** <img width="678" height="424" alt="image" src="https://github.com/user-attachments/assets/64d5da39-eda2-4330-81a5-70bf34a0f8d1" />
+
 - **Presentación:** https://ijmarquezl.github.io/tecnm-desarrollo-web/presentaciones/sesion36.html
 
 ---
