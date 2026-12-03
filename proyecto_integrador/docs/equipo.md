@@ -1,8 +1,8 @@
 # Acuerdo de equipo
 
-**Proyecto:** [Nombre del proyecto]  
+**Proyecto:** Organizador de tareas (nombre de trabajo)
 **Curso:** Desarrollo de Aplicaciones Web (DAB-2201)  
-**Dominio:** [Tablero → Tarea | Espacio → Reserva | Categoría → Gasto]  
+**Dominio de trabajo:** Tablero → Tarea (pendiente de confirmación del equipo)
 **Repositorio:** [enlace]  
 **Fecha:** [DD/MM/AAAA]
 
@@ -14,8 +14,8 @@
 
 | Integrante | Rol principal | Rol secundario | Correo / Teams |
 | :--- | :--- | :--- | :--- |
-| [Nombre 1] | Backend y datos | Pruebas / documentación | [ ] |
-| [Nombre 2] | Frontend y calidad | Backend / integración | [ ] |
+| Javier Alexander Aviles Darza | Backend y datos | Pruebas / documentación | [completar] |
+| [Nombre del segundo integrante] | Frontend y calidad | Backend / integración | [completar] |
 
 **Regla:** ambos deben poder explicar todo el proyecto. El rol secundario existe para evitar dependencias de una sola persona.
 
