@@ -16,11 +16,11 @@
 **Resultado obtenido:**
 
 ```text
-[Correcto] El ruteador escucha el hash y renderiza vistas.
-[Correcto] La página contiene el contenedor y los enlaces.
+✅ El ruteador escucha el hash y renderiza vistas
+✅ La página contiene el contenedor y los enlaces
+------------------------------------------------------------------------------
+RESULTADO: 2/2 comprobaciones correctas. ¡Resultado logrado!
 
-RESULTADO: 2/2 comprobaciones correctas.
-¡Resultado logrado!
 ```
 
 La aplicación muestra una lista de libros, permite consultar el detalle de cada libro y muestra un mensaje 404 cuando se visita una ruta que no existe.
