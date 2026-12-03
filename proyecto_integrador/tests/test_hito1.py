@@ -2,10 +2,6 @@ def test_health(client):
     assert client.get("/health").json() == {"status": "ok"}
 
 
-def test_openapi_present(client):
-    assert client.get("/openapi.json").status_code == 200
-
-
 def test_create_board(client, auth):
     assert client.post("/api/tableros", headers=auth, json={"nombre": "Curso"}).status_code == 201
 

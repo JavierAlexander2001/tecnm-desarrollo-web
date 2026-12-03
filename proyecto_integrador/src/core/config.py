@@ -3,7 +3,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     database_url: str = "sqlite:///./proyecto.db"
-    secret_key: str = "development-only-change-me"
+    secret_key: str = "development-only-key-change-before-deploy-32bytes-min"
     access_token_minutes: int = 30
     cors_origins: str = "http://localhost:8000,http://127.0.0.1:8000"
     entorno: str = "dev"

@@ -73,6 +73,8 @@ El código evoluciona hasta el Hito 3. Consulta [la guía](GUIA.md), [la propues
 pytest -q
 ```
 
+Las suites por hito incluyen 8 casos de contrato, 10 de autenticación/autorización y 12 de persistencia/seguridad.
+
 ## Equipo y autoría
 
 El segundo nombre está pendiente de confirmación. Ambos integrantes deben comprender, ejecutar y revisar el código. Las consultas asistidas por IA se registran en `docs/decisiones.md`.
