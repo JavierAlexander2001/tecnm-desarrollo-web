@@ -1,69 +1,34 @@
 # Decisiones del proyecto
 
-**Equipo:** [Nombre 1] y [Nombre 2]  
-**Dominio:** [Tablero → Tarea | Espacio → Reserva | Categoría → Gasto]
-
-> Una página por hito. No es un diario: es el registro de las decisiones que explican **por qué** el proyecto es como es.
-
----
+**Equipo:** Javier Alexander Aviles Darza y [nombre del segundo integrante]
+**Dominio de trabajo:** Tablero → Tarea (pendiente de confirmación)
 
 ## Hito 1 · Contrato y mock
 
-**Fecha:** [DD/MM/AAAA]  
-**Tag:** `v0.1-hito1`
-
-- **Qué construí:** [resumen de 3 líneas]
-- **Decisión de diseño:** [por ejemplo, separar DTO de entrada y salida]
-- **Alternativa descartada:** [qué otra opción consideré y por qué no]
-- **Trade-off aceptado:** [qué sacrifiqué]
-- **Qué falta para el Hito 2:** [lista breve]
-
----
+- **Construcción:** DTOs, reglas de validación, rutas REST, respuestas HTTP y esquema OpenAPI; suite de contrato en `tests/test_hito1.py`.
+- **Decisión:** separar los esquemas de entrada/salida del almacenamiento para fijar el contrato antes de persistir.
+- **Alternativa descartada:** empezar por la base de datos sin acordar respuestas y errores.
+- **Trade-off:** el código acumulado ya usa SQLite; la entrega muestra el contrato con su suite, no mantiene un backend mock alternativo.
+- **Siguiente:** registro, JWT, capas y autorización.
 
 ## Hito 2 · Capas y seguridad
 
-**Fecha:** [DD/MM/AAAA]  
-**Tag:** `v0.2-hito2`
-
-- **Qué construí:** [resumen]
-- **Decisión de diseño:** [por ejemplo, inyectar el repositorio con Depends]
-- **Alternativa descartada:** [ ]
-- **Trade-off aceptado:** [ ]
-- **Qué falta para el Hito 3:** [ ]
-
----
+- **Construcción:** routers, servicio, repositorio, modelos y esquemas separados; registro/login, Argon2, JWT y roles `user`/`admin`.
+- **Decisión:** `Depends` inyecta sesión, repositorio y usuario. Se valida la propiedad del tablero padre antes de operar tareas.
+- **Alternativa descartada:** contraseñas en texto plano o controles de acceso solo en cliente.
+- **Trade-off:** JWT HS256 requiere una clave secreta larga fuera de Git y una expiración corta.
+- **Siguiente:** migración reproducible y persistencia con controles OWASP.
 
 ## Hito 3 · Persistencia y OWASP
 
-**Fecha:** [DD/MM/AAAA]  
-**Tag:** `v0.3-hito3`
-
-- **Qué construí:** [resumen]
-- **Decisión de diseño:** [esquema, transacción, migración]
-- **Alternativa descartada:** [ ]
-- **Trade-off aceptado:** [ ]
-- **Qué falta para el Hito 4:** [ ]
-
----
-
-## Hito 4 · Producto
-
-**Fecha:** [DD/MM/AAAA]  
-**Tag:** `v1.0-final`
-
-- **Qué construí:** [resumen]
-- **Decisión de diseño:** [SPA, Dockerfile, demo]
-- **Alternativa descartada:** [ ]
-- **Trade-off aceptado:** [ ]
-- **Qué haría con una semana más:** [sin implementarlo]
-
----
+- **Construcción:** SQLAlchemy y migración Alembic inicial, SQLite local, commits transaccionales, búsqueda con ORM y CORS configurable por lista permitida. Crear/eliminar tarea actualiza el contador del tablero en la misma transacción.
+- **Decisión:** los valores de búsqueda pasan por SQLAlchemy; ante fallo de escritura se revierte la sesión.
+- **Alternativa descartada:** `create_all` como sustituto de migraciones y SQL concatenado.
+- **Trade-off:** SQLite facilita ejecución local; PostgreSQL/despliegue se dejan para el Hito 4.
+- **Siguiente:** SPA, Docker, pruebas E2E y demo.
 
 ## Uso de IA
 
-| Hito | Consulta | Qué acepté | Qué corregí |
-| :--- | :--- | :--- | :--- |
-| 1 | [ ] | [ ] | [ ] |
-| 2 | [ ] | [ ] | [ ] |
-| 3 | [ ] | [ ] | [ ] |
-| 4 | [ ] | [ ] | [ ] |
+| Hitos | Consulta | Qué se usó | Qué debe verificar el equipo |
+| --- | --- | --- | --- |
+| 1–3 | Apoyo para estructurar implementación y documentación conforme a la guía | Borrador de API, capas, migración y textos | Instalar, ejecutar y revisar las pruebas y explicar las decisiones antes de entregar |
