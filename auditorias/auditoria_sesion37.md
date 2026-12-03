@@ -100,7 +100,7 @@ desde Google Colab mediante Newman.
 
 ## 6. Evidencia
 
-- **Commit:** [Pegar aquí el enlace al commit]
+- **Commit:** [https://github.com/JavierAlexander2001/tecnm-desarrollo-web/blob/main/auditorias/sesion37_laboratorio.ipynb]
 - **Cuaderno ejecutado:** [https://github.com/JavierAlexander2001/tecnm-desarrollo-web/blob/main/auditorias/auditoria_sesion37.md]
 - **Presentación:** https://ijmarquezl.github.io/tecnm-desarrollo-web/presentaciones/sesion37.html
 
