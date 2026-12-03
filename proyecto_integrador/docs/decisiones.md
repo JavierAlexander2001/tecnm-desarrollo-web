@@ -1,7 +1,7 @@
 # Decisiones del proyecto
 
 **Equipo:** Javier Alexander Aviles Darza y Leszi Astril Cabrera Tuz
-**Dominio de trabajo:** Tablero → Tarea (pendiente de confirmación)
+**Dominio:** Tablero → Tarea
 
 ## Hito 1 · Contrato y mock
 
@@ -32,7 +32,9 @@
 - Ejecutado el 3 de diciembre de 2026: `python -m pytest -q` — 30 pruebas aprobadas (8 de contrato, 10 de autenticación/autorización y 12 de persistencia/seguridad).
 - Migración comprobada con `alembic upgrade head` y `alembic downgrade base` usando una base temporal; ambos comandos terminaron correctamente.
 - Se observó una advertencia de compatibilidad de `TestClient` con la versión de Starlette instalada; no afecta el resultado de las pruebas.
-- Pendiente del equipo: crear etiquetas de entrega después de revisar/aceptar cada hito, completar checkpoints y guardar evidencia de la demo.
+- Las tres etiquetas existen. `v0.2-hito2` y `v0.3-hito3` apuntan al mismo commit acumulado; `v0.1-hito1` apunta a una línea histórica anterior.
+- Se prepararon `docs/checkpoint-01.md`, `docs/checkpoint-02.md` y `docs/checkpoint-03.md` retrospectivamente el 3 de diciembre de 2026; las fechas oficiales, revisión, responsables y firmas siguen pendientes del equipo.
+- Pendiente del equipo: validar con el docente la relación de esa historia y guardar evidencia de la demo.
 
 ## Uso de IA
 

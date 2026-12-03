@@ -2,7 +2,7 @@
 
 **Proyecto:** Organizador de tareas (nombre de trabajo)
 **Curso:** Desarrollo de Aplicaciones Web (DAB-2201)  
-**Dominio de trabajo:** Tablero → Tarea (pendiente de confirmación del equipo)
+**Dominio:** Tablero → Tarea
 **Repositorio:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web/tree/main/proyecto_integrador
 **Fecha del acuerdo:** [completar por el equipo]
 

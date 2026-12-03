@@ -2,7 +2,7 @@
 
 **Curso:** Desarrollo de Aplicaciones Web (DAB-2201) · TecNM Campus Cancún
 **Equipo:** Javier Alexander Aviles Darza y Leszi Astril Cabrera Tuz
-**Dominio de trabajo:** Tablero → Tarea (falta confirmación del equipo)
+**Dominio:** Tablero → Tarea
 **Repositorio:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web/tree/main/proyecto_integrador
 
 API REST para que cada usuario organice sus tableros y tareas. Un administrador puede consultar los tableros de todos; cada usuario normal solo ve y modifica los propios.
@@ -65,7 +65,7 @@ Para poblar datos de demo de forma explícita, define `SEED_ADMIN_USER` y `SEED_
 | 3 | SQLite, migración, transacciones y controles OWASP | `v0.3-hito3` |
 | 4 | SPA, Docker y demo | `v1.0-final` |
 
-El código evoluciona hasta el Hito 3. Consulta [la guía](GUIA.md), [la propuesta](docs/00-propuesta.md), [las decisiones](docs/decisiones.md) y requisitos en `docs/hito-*.md`.
+El código evoluciona hasta el Hito 3. Consulta [la guía](GUIA.md), [la propuesta](docs/00-propuesta.md), [las decisiones](docs/decisiones.md), los [checkpoints 1](docs/checkpoint-01.md), [2](docs/checkpoint-02.md) y [3](docs/checkpoint-03.md), y los requisitos en `docs/hito-*.md`.
 
 ## Pruebas
 
@@ -81,4 +81,4 @@ Ambos integrantes deben comprender, ejecutar y revisar el código. Las consultas
 
 ## Estado de revisión
 
-Verificado localmente el 3 de diciembre de 2026: 30 pruebas aprobadas; la migración Alembic se aplicó y revirtió correctamente. Aún faltan la confirmación del dominio, los datos de contacto y firmas del equipo, checkpoints fechados, evidencias de demo y etiquetas de entrega. Las páginas `docs/hito-*.md` y `docs/rubrica.md` son la guía de evaluación, no registros de que esos hitos ya fueron aceptados por el docente.
+Verificado localmente el 3 de diciembre de 2026: 30 pruebas aprobadas; la migración Alembic se aplicó y revirtió correctamente. Las etiquetas `v0.1-hito1`, `v0.2-hito2` y `v0.3-hito3` existen; `v0.2` y `v0.3` apuntan al mismo commit acumulado y `v0.1` está en una línea histórica anterior. Faltan datos de contacto, firmas, fechas oficiales de checkpoints y evidencia de demo. Las páginas `docs/hito-*.md` y `docs/rubrica.md` son la guía de evaluación, no registros de aceptación docente.
