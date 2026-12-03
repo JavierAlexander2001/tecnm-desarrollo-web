@@ -1,6 +1,6 @@
 # Decisiones del proyecto
 
-**Equipo:** Javier Alexander Aviles Darza y [nombre del segundo integrante]
+**Equipo:** Javier Alexander Aviles Darza y Leszi Astril Cabrera Tuz
 **Dominio de trabajo:** Tablero → Tarea (pendiente de confirmación)
 
 ## Hito 1 · Contrato y mock

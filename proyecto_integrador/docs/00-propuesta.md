@@ -1,7 +1,7 @@
 # Propuesta · Organizador de tareas
 
 **Curso:** Desarrollo de Aplicaciones Web (DAB-2201) · TecNM Campus Cancún
-**Equipo:** Javier Alexander Aviles Darza y [nombre del segundo integrante]
+**Equipo:** Javier Alexander Aviles Darza y Leszi Astril Cabrera Tuz
 **Dominio de trabajo:** Tablero → Tarea (pendiente de confirmación del equipo)
 
 ## Problema y usuario
@@ -41,4 +41,4 @@ FastAPI/Pydantic, SQLAlchemy 2, Alembic, SQLite, JWT y Argon2; frontend vanilla 
 | Inyección SQL | Consultas SQLAlchemy parametrizadas |
 | Pérdida de datos | Probar upgrade/downgrade con base temporal |
 
-**Pendiente del equipo:** confirmar dominio, fecha, reparto de roles, segundo integrante y firmas. Se usó el primer ejemplo de la guía como base de implementación, no como confirmación de la elección del equipo.
+**Pendiente del equipo:** confirmar dominio, fecha, reparto de roles y firmas. Se usó el primer ejemplo de la guía como base de implementación, no como confirmación de la elección del equipo.

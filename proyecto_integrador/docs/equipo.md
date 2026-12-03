@@ -15,7 +15,7 @@
 | Integrante | Rol principal | Rol secundario | Correo / Teams |
 | :--- | :--- | :--- | :--- |
 | Javier Alexander Aviles Darza | Backend y datos | Pruebas / documentación | [completar] |
-| [Nombre del segundo integrante] | Frontend y calidad | Backend / integración | [completar] |
+| Leszi Astril Cabrera Tuz | Frontend y calidad | Backend / integración | [completar] |
 
 **Regla:** ambos deben poder explicar todo el proyecto. El rol secundario existe para evitar dependencias de una sola persona.
 

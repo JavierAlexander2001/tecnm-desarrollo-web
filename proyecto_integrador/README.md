@@ -1,7 +1,7 @@
 # Organizador de tareas · Proyecto Integrador
 
 **Curso:** Desarrollo de Aplicaciones Web (DAB-2201) · TecNM Campus Cancún
-**Equipo:** Javier Alexander Aviles Darza y [nombre del segundo integrante]
+**Equipo:** Javier Alexander Aviles Darza y Leszi Astril Cabrera Tuz
 **Dominio:** Tablero → Tarea
 **Repositorio:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web/tree/main/proyecto_integrador
 
