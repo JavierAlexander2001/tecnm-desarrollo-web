@@ -1,6 +1,6 @@
 # Checkpoint 03 · Estado del Hito 3 y ensayo del Hito 4
 
-**Equipo:** Javier Alexander Aviles Darza y Leszi Astril Cabrera Tuz  
+**Equipo:** Javier Alexander Aviles Darza y Leizi Astril Poot Cabrera 
 **Dominio:** Tablero → Tarea  
 **Sesión objetivo:** 35 · **Preparado:** 03/12/2026 (entrega retroactiva)  
 **Repositorio:** https://github.com/JavierAlexander2001/tecnm-desarrollo-web  
