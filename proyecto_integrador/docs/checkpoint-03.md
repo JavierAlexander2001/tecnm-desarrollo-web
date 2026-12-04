@@ -67,5 +67,5 @@ $ pytest -q   (suite completa en main)
 - [ ] El siguiente paso tiene responsable y fecha.
 - [ ] El repositorio está actualizado y el tag/commit es accesible.
 
-**Firmas:** Javier Alexander Aviles Darza ______________ · Leszi Astril Cabrera Tuz ______________  
-**Fecha:** ____ / ____ / ________
+**Firmas:** Javier Alexander Aviles Darza JavierAlexader2001 · Leizi Astril Poot Cabrera leizipoot24  
+**Fecha:** 04 / 12 / 2026
