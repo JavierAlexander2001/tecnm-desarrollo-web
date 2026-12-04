@@ -10,6 +10,16 @@
 
 ---
 
+## 📋 Pendientes antes del cierre del viernes 04/12/2026, 23:59
+
+- [ ] **Fecha del acuerdo** (encabezado) y **reparto por hito** (sección 5).
+- [ ] **Correos / Teams** de ambos integrantes (sección 1).
+- [ ] **Canal, reuniones y registro de acuerdos** (sección 2).
+- [ ] **Evaluación de pares del Hito 2** (sección 7).
+- [ ] **Firmas** de ambos integrantes (sección 8).
+
+---
+
 ## 1. Integrantes y roles sugeridos (confirmar)
 
 | Integrante | Rol principal | Rol secundario | Correo / Teams |
