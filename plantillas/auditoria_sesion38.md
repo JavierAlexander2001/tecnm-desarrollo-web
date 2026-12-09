@@ -18,24 +18,24 @@ La implementación utiliza FastAPI y BackgroundTasks. El servidor acepta el repo
 **Resultado obtenido:**
 
 ```text
-POST /api/reportes
-HTTP/1.1 202 Accepted
+==============================================================================
+VERIFICACIÓN DEL RESULTADO · 3 casos · app.py
+==============================================================================
+✅ 01. El reporte se acepta de inmediato
+✅ 02. La tarea se consulta por id
+✅ 03. Una tarea inexistente es 404
+------------------------------------------------------------------------------
+RESULTADO: 3/3 casos correctos. ¡Resultado logrado!
 
-{
-    "tarea_id": "r1",
-    "estado": "en_proceso"
-}
 
-GET /api/reportes/r1
-HTTP/1.1 200 OK
+✅ El trabajo quedó registrado en el log
+------------------------------------------------------------------------------
+RESULTADO: 1/1 comprobaciones correctas. ¡Resultado logrado!
 
-{
-    "tarea_id": "r1",
-    "estado": "completado"
-}
+✅ Se usa BackgroundTasks
+------------------------------------------------------------------------------
+RESULTADO: 1/1 comprobaciones correctas. ¡Resultado logrado!
 
-GET /api/reportes/no-existe
-HTTP/1.1 404 Not Found
 ```
 
 **Contenido de reportes.log:**
