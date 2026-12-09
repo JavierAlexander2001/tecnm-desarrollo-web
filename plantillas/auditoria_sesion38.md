@@ -2,67 +2,105 @@
 
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
-**Estudiante:** [Nombre completo]  
-**Matrícula:** [Número de control]  
-**Track:** [Python/FastAPI | PHP 8+]  
-**Fecha:** [DD/MM/AAAA]
+**Estudiante:** Javier Alexander Aviles Darza  
+**Matrícula:** [23531054]  
+**Track:** Python/FastAPI  
+**Fecha:** 09/12/2026
 
 ---
 
 ## 1. Resultado al que llegué
 
-**Resultado esperado:** Tu tarea en segundo plano se verá así
+**Resultado esperado:** Implementar una API que permita registrar reportes en segundo plano y consultar su estado mediante un identificador.
 
-> Pega aquí la salida de la celda de verificación (los casos en verde) o describe exactamente qué obtuviste.
+La implementación utiliza FastAPI y BackgroundTasks. El servidor acepta el reporte, responde con HTTP 202 y posteriormente guarda el correo en el archivo `reportes.log`.
+
+**Resultado obtenido:**
 
 ```text
-[Pega aquí la salida de la verificación]
+POST /api/reportes
+HTTP/1.1 202 Accepted
+
+{
+    "tarea_id": "r1",
+    "estado": "en_proceso"
+}
+
+GET /api/reportes/r1
+HTTP/1.1 200 OK
+
+{
+    "tarea_id": "r1",
+    "estado": "completado"
+}
+
+GET /api/reportes/no-existe
+HTTP/1.1 404 Not Found
+```
+
+**Contenido de reportes.log:**
+
+```text
+ana@ejemplo.com
 ```
 
 ## 2. Criterios de aceptación
 
-- [ ] El reporte se acepta de inmediato → HTTP 202
-- [ ] La tarea se consulta por id → HTTP 200
-- [ ] Una tarea inexistente es 404 → HTTP 404
-- [ ] El trabajo quedó registrado en el log
-- [ ] Se usa BackgroundTasks
+- [x] El reporte se acepta de inmediato → HTTP 202.
+- [x] La tarea se consulta por id → HTTP 200.
+- [x] Una tarea inexistente es 404 → HTTP 404.
+- [x] El trabajo quedó registrado en el log.
+- [x] Se usa BackgroundTasks.
 
 ## 3. Mi contrato C-R-E-O
 
 | Elemento | Definición |
-| :--- | :--- |
-| **Contexto** | [Framework, versión, entorno] |
-| **Rol** | [Papel técnico que asumió la IA] |
-| **Especificación** | [Rutas, entradas, salidas, validaciones y códigos HTTP] |
-| **Output** | [Formato exacto solicitado] |
+|---|---|
+| **Contexto** | Python con FastAPI y Pydantic, ejecutado en Google Colab. |
+| **Rol** | Actuar como desarrollador backend especializado en FastAPI y tareas en segundo plano. |
+| **Especificación** | Crear POST `/api/reportes` para recibir un correo y responder HTTP 202. Utilizar BackgroundTasks para guardar el correo en reportes.log. Crear GET `/api/reportes/{tarea_id}` para consultar el estado con HTTP 200 o devolver HTTP 404 si no existe. |
+| **Output** | Archivo app.py completo, funcional y compatible con el verificador del profesor. |
 
 ### Prompt que utilicé
 
 ```text
-[Pega aquí tu prompt]
+Implementa una API utilizando Python y FastAPI para
+procesar reportes en segundo plano mediante BackgroundTasks.
+
+Debe tener un POST /api/reportes que reciba un correo
+y responda HTTP 202 con un identificador y estado
+en_proceso.
+
+La tarea debe guardar el correo en reportes.log y
+actualizar su estado a completado.
+
+También debe tener un GET /api/reportes/{tarea_id}
+que responda HTTP 200 si existe y HTTP 404 si no existe.
+
+El código debe cumplir con los casos del verificador
+proporcionado por el profesor.
 ```
 
 ## 4. Decisiones de diseño
 
-- ¿Qué estructura elegiste y por qué?
-- ¿Qué validaste en el borde de la API y qué dejaste a la lógica de negocio?
-- ¿Qué cambiarías si mañana otro equipo consumiera tu API?
-
-> 
+- Elegí utilizar un diccionario para almacenar los identificadores y estados de las tareas, porque es una forma sencilla de consultarlos.
+- Utilicé un archivo llamado reportes.log para guardar los correos procesados.
+- En la API recibí el correo como una cadena de texto y dejé el procesamiento para la función que se ejecuta en segundo plano.
+- Si otro equipo utilizara mi API, agregaría una base de datos para conservar los estados de las tareas y permitir consultas más completas.
 
 ## 5. Errores, hallazgos y correcciones
 
-- ¿Qué caso de la verificación falló primero?
-- ¿Qué aprendiste al corregirlo?
-- ¿Qué harías distinto la próxima vez?
-
-> 
+- El primer problema apareció al utilizar EmailStr, porque faltaba instalar la dependencia email-validator.
+- Para solucionarlo cambié EmailStr por str, ya que el contrato no requería una validación específica del correo electrónico.
+- Aprendí que BackgroundTasks permite ejecutar una función después de enviar la respuesta al cliente.
+- La próxima vez revisaría primero las dependencias necesarias para evitar errores durante la ejecución del verificador.
 
 ## 6. Evidencia
 
-- **Commit:** [enlace al commit]
-- **Cuaderno ejecutado:** [enlace al cuaderno en tu fork]
+- **Commit:** [Agregar enlace al commit de GitHub]
+- **Cuaderno ejecutado:** [Agregar enlace al cuaderno en mi fork]
 - **Presentación:** https://ijmarquezl.github.io/tecnm-desarrollo-web/presentaciones/sesion38.html
 
 ---
-**Firma digital:** [Usuario de GitHub]
+
+**Firma digital:** JavierAlexander2001
