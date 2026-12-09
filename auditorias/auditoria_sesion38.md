@@ -97,7 +97,7 @@ proporcionado por el profesor.
 
 ## 6. Evidencia
 
-- **Commit:** [Agregar enlace al commit de GitHub]
+- **Commit:** [https://github.com/JavierAlexander2001/tecnm-desarrollo-web/blob/main/auditorias/auditoria_sesion38.md]
 - **Cuaderno ejecutado:** [Agregar enlace al cuaderno en mi fork]
 - **Presentación:** https://ijmarquezl.github.io/tecnm-desarrollo-web/presentaciones/sesion38.html
 
