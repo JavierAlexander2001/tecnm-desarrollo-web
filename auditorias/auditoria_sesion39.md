@@ -68,7 +68,7 @@ Actúa como desarrollador backend especializado en Python y FastAPI. Ayúdame a 
 
 ## 6. Evidencia
 
-- **Commit:** [Agregar enlace al commit de GitHub].
+- **Commit:** [https://github.com/JavierAlexander2001/tecnm-desarrollo-web/edit/main/auditorias/auditoria_sesion39.md].
 - **Cuaderno ejecutado:** [Agregar enlace al cuaderno de Google Colab o archivo correspondiente en el repositorio].
 - **Presentación:** https://ijmarquezl.github.io/tecnm-desarrollo-web/presentaciones/sesion39.html
 
