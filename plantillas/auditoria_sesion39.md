@@ -3,7 +3,7 @@
 **Materia:** Desarrollo de Aplicaciones Web (DAB-2201)  
 **Docente Titular:** MCC. Iván Márquez Larios (`ijmarquezl`)  
 **Estudiante:** Javier Alexander Aviles Darza  
-**Matrícula:** [Número de control]  
+**Matrícula:** [23531054]  
 **Track:** Python/FastAPI  
 **Fecha:** 10/12/2026
 
@@ -17,7 +17,15 @@ La implementación cuenta con los tres endpoints solicitados. El endpoint `/heal
 
 **Salida de la verificación:**
 
-[Pegar aquí la salida real del verificador con los tres casos aprobados].
+[==============================================================================
+VERIFICACIÓN DEL RESULTADO · 3 casos · app.py
+==============================================================================
+✅ 01. El servicio sano responde 200
+✅ 02. El fallo simulado responde 503
+✅ 03. Las métricas están disponibles
+------------------------------------------------------------------------------
+RESULTADO: 3/3 casos correctos. ¡Resultado logrado!
+].
 
 ## 2. Criterios de aceptación
 
@@ -59,3 +67,4 @@ Actúa como desarrollador backend especializado en Python y FastAPI. Ayúdame a 
 ## Firma digital
 
 **Usuario de GitHub:** JavierAlexander2001
+
