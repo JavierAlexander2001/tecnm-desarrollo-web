@@ -17,7 +17,7 @@ La implementación cuenta con los tres endpoints solicitados. El endpoint `/heal
 
 **Salida de la verificación:**
 
-[==============================================================================
+==============================================================================
 VERIFICACIÓN DEL RESULTADO · 3 casos · app.py
 ==============================================================================
 ✅ 01. El servicio sano responde 200
@@ -25,7 +25,7 @@ VERIFICACIÓN DEL RESULTADO · 3 casos · app.py
 ✅ 03. Las métricas están disponibles
 ------------------------------------------------------------------------------
 RESULTADO: 3/3 casos correctos. ¡Resultado logrado!
-].
+
 
 ## 2. Criterios de aceptación
 
