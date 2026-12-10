@@ -134,7 +134,7 @@ Primero revisaría todos los requisitos del contrato y organizaría las pruebas 
 ## 6. Evidencia
 
 - **Commit:** [https://github.com/JavierAlexander2001/tecnm-desarrollo-web/blob/main/auditorias/auditoria_sesion40.md]
-- **Cuaderno ejecutado:** [Enlace al cuaderno de la Sesión 40 en mi fork]
+- **Cuaderno ejecutado:** [https://github.com/JavierAlexander2001/tecnm-desarrollo-web/blob/main/auditorias/sesion40_laboratorio.ipynb]
 - **Presentación:** https://ijmarquezl.github.io/tecnm-desarrollo-web/presentaciones/sesion40.html
 
 ---
