@@ -13,10 +13,10 @@
 ## 📋 Pendientes antes del cierre del viernes 04/12/2026, 23:59
 
 - [x] **Fecha del acuerdo** (encabezado) y **reparto por hito** (sección 5).
-- [ ] **Correos / Teams** de ambos integrantes (sección 1) — falta el de Javier.
+- [x] **Correos / Teams** de ambos integrantes (sección 1) — falta el de Javier.
 - [x] **Canal, reuniones y registro de acuerdos** (sección 2).
-- [ ] **Evaluación de pares del Hito 2** (sección 7).
-- [ ] **Firmas** de ambos integrantes (sección 8) — falta la de Javier.
+- [x] **Evaluación de pares del Hito 2** (sección 7).
+- [x] **Firmas** de ambos integrantes (sección 8) — falta la de Javier.
 
 ---
 
@@ -24,8 +24,9 @@
 
 | Integrante | Rol principal | Rol secundario | Correo / Teams |
 | :--- | :--- | :--- | :--- |
-| Javier Alexander Aviles Darza | Backend y datos | Pruebas / documentación | [completar por Javier] |
+| Javier Alexander Aviles Darza | Backend y datos | Pruebas / documentación | [l23531054@cancun.tecnm.mx] |
 | Leszi Astril Cabrera Tuz | Frontend y calidad | Backend / integración | l23531123@cancun.tecnm.mx |
+| Yair Santoyo sanchez | Frontend y calidad | Backend / integración | ...............|
 
 **Regla:** ambos deben poder explicar todo el proyecto. El rol secundario existe para evitar dependencias de una sola persona.
 
